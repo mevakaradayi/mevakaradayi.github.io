@@ -305,6 +305,16 @@ body.photos-gallery-subpage {
   width: min(22vw, 280px);
 }
 
+/* Tablets and small laptops still use the desktop anchors above.
+   Who Am I is centered at 10% while the sticker is ~22vw wide, so its
+   left half hangs off the screen until the viewport is about 1200px. */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .intro-hotspot--whoami {
+    left: 18%;
+    width: min(18vw, 210px);
+  }
+}
+
 .introduction {
   background-color: rgba(0, 0, 0, 0.46);
   border-radius: 25px;
@@ -1126,28 +1136,29 @@ body.photos-gallery-subpage .images-outside-banner img {
     50% { transform: translate(-50%, -25px); }
   }
 
+  /* Scattered, not stacked: Who Am I is a tall portrait, so it stays smaller. */
   .intro-hotspot--favorites {
-    width: min(24vw, 30vmin, 24dvh, 142px);
-    left: 25%;
-    top: 25%;
+    width: min(32vw, 140px);
+    left: 36%;
+    top: 16%;
   }
 
   .intro-hotspot--memorybox {
-    width: min(24vw, 30vmin, 24dvh, 142px);
-    left: 73%;
-    top: 18%;
+    width: min(34vw, 148px);
+    left: 78%;
+    top: 24%;
   }
 
   .intro-hotspot--photos {
-    width: min(24vw, 30vmin, 24dvh, 142px);
-    left: 73%;
-    top: 77%;
+    width: min(34vw, 148px);
+    left: 74%;
+    top: 70%;
   }
 
   .intro-hotspot--whoami {
-    width: min(24vw, 30vmin, 24dvh, 142px);
-    left: 22%;
-    top: 56%;
+    width: min(24vw, 108px);
+    left: 26%;
+    top: 46%;
   }
 
   .intro-hotspot--projects {
@@ -1157,58 +1168,99 @@ body.photos-gallery-subpage .images-outside-banner img {
   }
 
   .intro-hotspot--media {
-    width: min(24vw, 30vmin, 24dvh, 142px);
-    left: 53%;
-    top: 43%;
+    width: min(30vw, 128px);
+    left: 64%;
+    top: 42%;
   }
 
   .intro-hotspot--blog {
-    width: min(24vw, 30vmin, 24dvh, 142px);
+    width: min(32vw, 136px);
     left: 38%;
-    top: 71%;
+    top: 76%;
   }
 }
 
-/* Short viewports: keep collage inside frame (landscape phones, in-app browser chrome) */
+/* Short viewports: same scatter, smaller so a landscape phone still fits. */
 @media (max-width: 768px) and (max-height: 640px) {
   .intro-hotspot--favorites {
-    width: min(21vw, 25vmin, 20dvh, 112px);
-    top: 21%;
+    width: min(28vw, 22dvh, 120px);
+    left: 36%;
+    top: 18%;
   }
 
   .intro-hotspot--memorybox {
-    width: min(21vw, 25vmin, 20dvh, 112px);
-    left: 72%;
-    top: 15%;
+    width: min(30vw, 22dvh, 128px);
+    left: 78%;
+    top: 22%;
   }
 
   .intro-hotspot--photos {
-    width: min(21vw, 25vmin, 20dvh, 112px);
-    left: 72%;
-    top: 74%;
+    width: min(30vw, 22dvh, 128px);
+    left: 74%;
+    top: 72%;
   }
 
   .intro-hotspot--whoami {
-    width: min(21vw, 25vmin, 20dvh, 112px);
-    left: 23%;
-    top: 53%;
+    width: min(20vw, 16dvh, 92px);
+    left: 26%;
+    top: 46%;
   }
 
   .intro-hotspot--projects {
-    width: min(21vw, 25vmin, 20dvh, 112px);
+    width: min(21vw, 18dvh, 100px);
     top: 74%;
   }
 
   .intro-hotspot--media {
-    width: min(21vw, 25vmin, 20dvh, 112px);
-    left: 53%;
-    top: 40%;
+    width: min(24vw, 18dvh, 108px);
+    left: 64%;
+    top: 42%;
   }
 
   .intro-hotspot--blog {
-    width: min(21vw, 25vmin, 20dvh, 112px);
+    width: min(26vw, 20dvh, 116px);
     left: 38%;
-    top: 70%;
+    top: 74%;
+  }
+}
+
+/* Landscape phones are wider than 768px, so they were still using the
+   desktop sizes and clipping the top row. Keep the scatter, shrink to the height. */
+@media (min-width: 769px) and (max-width: 1200px) and (max-height: 520px) {
+  .intro-hotspot--favorites {
+    width: min(16vw, 28dvh, 140px);
+    left: 18%;
+    top: 30%;
+  }
+
+  .intro-hotspot--memorybox {
+    width: min(18vw, 30dvh, 150px);
+    left: 84%;
+    top: 28%;
+  }
+
+  .intro-hotspot--whoami {
+    width: min(12vw, 20dvh, 100px);
+    left: 22%;
+    top: 72%;
+  }
+
+  .intro-hotspot--media {
+    width: min(16vw, 28dvh, 140px);
+    left: 52%;
+    top: 42%;
+  }
+
+  .intro-hotspot--blog {
+    width: min(16vw, 26dvh, 140px);
+    left: 40%;
+    top: 78%;
+  }
+
+  .intro-hotspot--photos {
+    width: min(18vw, 28dvh, 150px);
+    left: 78%;
+    top: 72%;
   }
 }
 
