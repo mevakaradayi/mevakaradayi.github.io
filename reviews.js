@@ -3,6 +3,7 @@
   var reviewed = [];
   var openCard = null;
   var copyEl = null;
+  var shelfCardTop = null;
 
   cards.forEach(function (card) {
     var source = card.querySelector(".review-source");
@@ -81,13 +82,34 @@
     );
   }
 
+  function placeCardOnShelf(card, anchorTop) {
+    var scroller = document.scrollingElement || document.documentElement;
+
+    function place() {
+      if (openCard) return;
+      var delta = card.getBoundingClientRect().top - anchorTop;
+      if (Math.abs(delta) <= 1) return;
+      scroller.scrollTop += delta;
+    }
+
+    place();
+    requestAnimationFrame(function () {
+      place();
+      setTimeout(place, 0);
+    });
+  }
+
   function closeReview() {
     if (!openCard) return;
+    var current = openCard;
+    var anchorTop = shelfCardTop;
+    var scroller = document.scrollingElement || document.documentElement;
+    scroller.style.overflowAnchor = "none";
     openCard.style.transition = "none";
     openCard.style.transform = "";
     openCard.classList.remove("is-open");
-    var current = openCard;
     openCard = null;
+    shelfCardTop = null;
     reviewed.forEach(function (item) {
       if (item.card === current) setExpanded(item, false);
     });
@@ -97,6 +119,12 @@
     }
     closeButton.hidden = true;
     document.body.classList.remove("review-open");
+    if (anchorTop != null) placeCardOnShelf(current, anchorTop);
+    var flip = current.querySelector(".flip");
+    if (flip) flip.focus({ preventScroll: true });
+    setTimeout(function () {
+      scroller.style.overflowAnchor = "";
+    }, 80);
   }
 
   function openReview(item) {
@@ -108,6 +136,7 @@
 
     var card = item.card;
     var from = card.getBoundingClientRect();
+    shelfCardTop = from.top;
     var stage = card.closest(".films-main__rail-stage, .books-main__stage");
 
     copyEl = document.createElement("div");
