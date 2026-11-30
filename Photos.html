@@ -9,18 +9,17 @@
         --ink: #1c1c1c;
         --muted: #8a8a8a;
         --home: #9a9a9a;
+        --side: clamp(28px, 9vw, 140px);
       }
 
       * { box-sizing: border-box; }
 
       html,
       body {
-        height: 100%;
         margin: 0;
       }
 
       body {
-        overflow: hidden;
         background: #fff;
         color: var(--ink);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -48,54 +47,196 @@
         color: #4d4d4d;
       }
 
-      .photo-stage {
-        position: absolute;
-        left: 50%;
-        top: calc(50% - 24px);
-        z-index: 1;
-        width: 0;
-        height: 0;
+      .photo-main {
+        width: min(1080px, calc(100% - 2 * var(--side)));
+        margin-inline: auto;
+        padding: 108px 0 72px;
       }
 
-      @media (prefers-reduced-motion: no-preference) {
-        .photo-stage.is-ready {
-          animation: photo-in 0.7s ease;
-        }
+      body.is-home .photo-main {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: safe center;
+        padding-top: 96px;
+        padding-bottom: 48px;
       }
 
-      @keyframes photo-in {
-        from { opacity: 0; }
-        to { opacity: 1; }
+      .photo-back,
+      .photo-city {
+        display: block;
+        margin: 0;
+        text-align: center;
+      }
+
+      .photo-back {
+        margin-bottom: 8px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--home);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .photo-back:hover,
+      .photo-back:focus-visible {
+        color: #4d4d4d;
+      }
+
+      .photo-city {
+        margin-bottom: 28px;
+        color: #2a2a2a;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+
+      .photo-grid {
+        display: grid;
+        gap: 28px 18px;
+      }
+
+      .photo-grid--cities {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .photo-grid--photos {
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       }
 
       .photo-card {
-        position: absolute;
-        top: 0;
-        left: 0;
-        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .photo-card:focus {
+        outline: none;
+      }
+
+      .photo-card:focus-visible img {
+        outline: 3px solid rgba(80, 80, 80, 0.45);
+        outline-offset: 3px;
+      }
+
+      .photo-card img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        display: block;
         border-radius: 18px;
         background: #ececec;
         box-shadow: 0 16px 40px rgba(20, 20, 20, 0.12);
-        pointer-events: none;
-        will-change: transform;
       }
 
-      .photo-card.is-picked {
-        box-shadow: 0 28px 70px rgba(20, 20, 20, 0.28);
+      @media (prefers-reduced-motion: no-preference) {
+        .photo-card img {
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .photo-card:hover img,
+        .photo-card:focus-visible img {
+          transform: translateY(-4px);
+          box-shadow: 0 22px 48px rgba(20, 20, 20, 0.16);
+        }
       }
 
-      .photo-close {
+      .photo-label,
+      .photo-caption {
+        margin-top: 10px;
+        line-height: 1.35;
+      }
+
+      .photo-label {
+        color: #2a2a2a;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+
+      .photo-caption {
+        color: var(--home);
+        font-size: 12px;
+      }
+
+      .photo-note {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 36px 0 0;
+        color: var(--home);
+        font-size: 13px;
+        line-height: 1.45;
+        text-align: center;
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        padding: 64px var(--side) 40px;
+        background: rgba(255, 255, 255, 0.94);
+      }
+
+      .lightbox[hidden] {
         display: none;
+      }
+
+      .lightbox figure {
+        margin: 0;
+        max-width: min(920px, 100%);
+        text-align: center;
+      }
+
+      .lightbox img {
+        max-width: 100%;
+        max-height: min(78vh, 820px);
+        width: auto;
+        height: auto;
+        border-radius: 18px;
+        box-shadow: 0 28px 70px rgba(20, 20, 20, 0.28);
+        object-fit: contain;
+      }
+
+      .lightbox figcaption {
+        margin-top: 14px;
+        color: var(--home);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .lightbox figcaption:empty {
+        display: none;
+      }
+
+      .lightbox-close {
         position: absolute;
-        top: 14px;
-        right: 14px;
-        z-index: 3;
+        top: max(18px, env(safe-area-inset-top));
+        right: max(18px, var(--side));
         width: 36px;
         height: 36px;
         padding: 0;
         border: 0;
         border-radius: 50%;
         background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 8px 24px rgba(20, 20, 20, 0.12);
         color: #1c1c1c;
         font: inherit;
         font-size: 22px;
@@ -103,155 +244,39 @@
         cursor: pointer;
       }
 
-      .photo-card.is-picked .photo-close {
-        display: grid;
-        place-items: center;
-      }
-
-      .photo-stage.is-orbit .photo-card,
-      .photo-stage.is-held .photo-card {
-        pointer-events: auto;
-        cursor: pointer;
-      }
-
-      .photo-card img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        user-select: none;
-        -webkit-user-drag: none;
-      }
-
-      .photo-card img + img {
-        opacity: 0;
-      }
-
-      .photo-copy {
-        position: absolute;
-        left: 0;
-        top: 0;
-        z-index: 10000;
-        width: min(460px, 88vw);
-        text-align: center;
-        pointer-events: none;
-      }
-
-      .photo-title {
-        display: inline-block;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        background: none;
-        color: #2a2a2a;
-        font: inherit;
-        font-size: 18px;
-        font-weight: 500;
-        letter-spacing: -0.01em;
-        line-height: 1.2;
-        cursor: pointer;
-        pointer-events: auto;
-      }
-
-      .photo-title:hover,
-      .photo-title:focus-visible {
-        color: #555;
-      }
-
-      .photo-title:focus {
-        outline: none;
-      }
-
-      .photo-kicker {
-        position: fixed;
-        top: calc(max(26px, env(safe-area-inset-top)) + 22px);
-        left: 0;
-        right: 0;
-        z-index: 3;
-        margin: 0;
-        padding-left: 0.26em;
-        font-size: 12px;
-        font-weight: 500;
-        letter-spacing: 0.26em;
-        text-transform: uppercase;
-        text-align: center;
-        color: var(--home);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-      }
-
-      body.is-deck .photo-kicker {
-        opacity: 1;
-        visibility: visible;
-      }
-
-      .photo-desc {
-        position: absolute;
-        left: 50%;
-        bottom: calc(100% + 8px);
-        width: min(420px, 86vw);
-        margin: 0;
-        transform: translateX(-50%);
-        color: #9a9a9a;
-        font-size: 13px;
-        line-height: 1.45;
-        opacity: 0;
-      }
-
-      .photo-stage.is-note .photo-desc {
-        opacity: 1;
-      }
-
-      .photo-note {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin: 8px 0 0;
-        color: #9a9a9a;
-        font-size: 13px;
-        line-height: 1.45;
-      }
-
-      .photo-note span {
-        white-space: nowrap;
-      }
-
-      .photo-stage:not(.is-orbit) .photo-note {
-        display: none;
+      @media (max-width: 980px) {
+        .photo-grid--cities {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
       }
 
       @media (max-width: 640px) {
         .photo-home,
-        .photo-kicker { font-size: 11px; }
-        .photo-kicker { top: calc(max(22px, env(safe-area-inset-top)) + 20px); }
-        .photo-card { border-radius: 14px; }
-        .photo-desc { font-size: 12px; }
+        .photo-back { font-size: 11px; }
+        .photo-grid--cities,
+        .photo-grid--photos {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .photo-card img { border-radius: 14px; }
+        .photo-label { font-size: 14px; }
+        .photo-caption,
+        .photo-note,
+        .lightbox figcaption { font-size: 12px; }
       }
-
     </style>
   </head>
-  <body>
+  <body class="is-home">
     <a class="photo-home" href="index.html">Home</a>
-    <p class="photo-kicker" id="kicker">Photos</p>
-    <div class="photo-stage" id="stage">
-      <div class="photo-copy" id="copy">
-        <p class="photo-desc" id="desc"></p>
-        <button type="button" class="photo-title" id="title">NYC</button>
-        <p class="photo-note"><span>I mostly shoot with my iPhone.</span><span>I also use digital camera - olympus omd em10.</span></p>
-      </div>
+    <main class="photo-main" id="app"></main>
+    <div class="lightbox" id="lightbox" hidden>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo">×</button>
+      <figure>
+        <img id="lightbox-img" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
     </div>
 
     <script>
-      // Edit these. The first image of each city is the one on the arc.
-      const TIMING = {
-        gather: 1000,
-        disperse: 900
-      };
-      const ORBIT_DEGREES_PER_SEC = 9;
-      const LABEL_FADE = 240;
-
       const CITIES = [
         {
           name: "NYC",
@@ -325,577 +350,131 @@
         }
       ];
 
-      const stage = document.getElementById("stage");
-      const copy = document.getElementById("copy");
-      const title = document.getElementById("title");
-      const desc = document.getElementById("desc");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const maxImages = Math.max.apply(null, CITIES.map((city) => city.images.length));
+      const app = document.getElementById("app");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      let view = { name: "home" };
 
-      function makeCard(kind, city) {
-        const el = document.createElement("div");
-        el.className = "photo-card";
+      function card(photo, labelText, labelClass, onClick) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "photo-card";
         const img = document.createElement("img");
-        img.alt = "";
-        img.draggable = false;
-        const close = document.createElement("button");
-        close.type = "button";
-        close.className = "photo-close";
-        close.setAttribute("aria-label", "Close photo");
-        close.textContent = "×";
-        close.addEventListener("click", (event) => {
-          event.stopPropagation();
-          enlarged = null;
-        });
-        el.append(img, close);
-        stage.insertBefore(el, copy);
-        const card = { el, img, kind, city, lift: 0 };
-        el.addEventListener("click", (event) => {
-          event.stopPropagation();
-          onCardClick(card);
-        });
-        el.addEventListener("pointerenter", () => {
-          hovered = card;
-        });
-        el.addEventListener("pointerleave", () => {
-          if (hovered === card) hovered = null;
-        });
-        return card;
-      }
-
-      const orbitCards = CITIES.map((city, index) => {
-        const card = makeCard("orbit", index);
-        card.el.setAttribute("role", "button");
-        card.el.tabIndex = 0;
-        card.el.setAttribute("aria-label", city.name);
-        card.el.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            onCardClick(card);
-          }
-        });
-        return card;
-      });
-      const extraCards = [];
-      for (let i = 0; i < maxImages - 1; i++) extraCards.push(makeCard("extra", -1));
-      const allCards = orbitCards.concat(extraCards);
-
-      let mode = "orbit";
-      let modeStart = 0;
-      let orbitTime = 0;
-      let lastNow = 0;
-      let selected = -1;
-      let focusCity = 0;
-      let labelCity = 0;
-      let labelPhase = "show";
-      let labelStart = 0;
-      let fromPoses = [];
-      let metrics = measure();
-      let enlarged = null;
-      let activeOpen = null;
-      let openAmount = 0;
-      let deckShift = 0;
-      let hovered = null;
-
-      function setSrc(img, src) {
-        if (img.getAttribute("src") !== src) img.setAttribute("src", src);
-      }
-
-      function usePhoto(card, photo) {
-        setSrc(card.img, photo.src);
-        card.caption = photo.caption || "";
-      }
-
-      function applyLabel(index) {
-        title.textContent = CITIES[index].name;
-      }
-
-      function measure() {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        const span = w < 700 ? 168 : 158;
-        const half = span / 2;
-        const edgeCos = Math.cos((-90 + half) * Math.PI / 180);
-        const cardW = w < 700
-          ? Math.min(134, Math.max(108, w * 0.29))
-          : Math.min(240, Math.max(204, w * 0.16));
-        const cardH = cardW * 1.26;
-        const halfWidth = w / 2 + cardW * 0.22;
-        const radius = halfWidth / edgeCos;
-        let arcY = -Math.min(36, h * 0.04);
-        const centerTop = arcY - (cardH * 1.36) / 2;
-        const limit = -h / 2 + 84;
-        if (centerTop < limit) arcY += limit - centerTop;
-        return { w, h, span, radius, halfWidth, cardW, cardH, arcY };
-      }
-
-      function fitArc() {
-        const anchorSpan = metrics.w < 700 ? 76 : 54;
-        const anchorDrop = Math.tan((anchorSpan / 4) * Math.PI / 180) * metrics.halfWidth;
-        const edgeBottom = metrics.arcY + anchorDrop + (metrics.cardH * 0.78) / 2;
-        const labelDrop = metrics.w < 700 ? 16 : 22;
-        const limit = restingLabelY() - labelDrop - 28;
-        if (edgeBottom > limit) metrics.arcY -= edgeBottom - limit;
-        metrics.arcY += metrics.w < 700 ? 18 : 28;
-        const centerBottom = metrics.arcY + (metrics.cardH * 1.36) / 2;
-        const textClear = restingLabelY() - 36;
-        if (centerBottom > textClear) metrics.arcY -= centerBottom - textClear;
-        const centerTop = metrics.arcY - (metrics.cardH * 1.36) / 2;
-        const topLimit = -metrics.h / 2 + 84;
-        if (centerTop < topLimit) metrics.arcY += topLimit - centerTop;
-      }
-
-      function ease(t) {
-        const x = Math.min(1, Math.max(0, t));
-        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-      }
-
-      function lerp(a, b, t) {
-        return a + (b - a) * t;
-      }
-
-      function hiddenPose(at) {
-        return {
-          x: at ? at.x : 0,
-          y: at ? at.y : 0,
-          rot: at ? at.rot : 0,
-          w: at ? at.w : 40,
-          h: at ? at.h : 52,
-          opacity: 0,
-          z: 0
-        };
-      }
-
-      function orbitLayouts() {
-        const n = CITIES.length;
-        const span = metrics.span;
-        const shift = ((orbitTime / 1000) * ORBIT_DEGREES_PER_SEC) / span;
-        const layouts = [];
-        for (let i = 0; i < n; i++) {
-          let u = (i + 0.5) / n + shift;
-          u = ((u % 1) + 1) % 1;
-          const deg = -90 - span / 2 + u * span;
-          const rad = deg * Math.PI / 180;
-          const drop = (Math.sin(rad) + 1) * metrics.radius;
-          const dist = Math.abs(deg + 90) / (span / 2);
-          const emphasis = Math.pow(Math.max(0, 1 - dist), 2.4);
-          const scale = 0.78 + emphasis * 0.58;
-          const x = Math.cos(rad) * metrics.radius;
-          const width = metrics.cardW * scale;
-          const fromEdge = metrics.w / 2 - (Math.abs(x) + width / 2);
-          const startBand = metrics.w < 700 ? 24 : 48;
-          const gone = -width * 0.72;
-          const fade = Math.max(0, Math.min(1, (fromEdge - gone) / (startBand - gone)));
-          layouts.push({
-            x: x,
-            y: metrics.arcY + drop,
-            rot: (deg + 90) * 1.05,
-            w: width,
-            h: metrics.cardH * scale,
-            opacity: fade,
-            z: Math.round(20 + emphasis * 80),
-            emphasis
-          });
+        img.src = photo.src;
+        img.alt = labelText || "";
+        img.decoding = "async";
+        button.append(img);
+        if (labelText) {
+          const label = document.createElement("span");
+          label.className = labelClass;
+          label.textContent = labelText;
+          button.append(label);
         }
-        return layouts;
+        button.addEventListener("click", onClick);
+        return button;
       }
 
-      function updateFocus(layouts) {
-        let challenger = 0;
-        for (let i = 1; i < layouts.length; i++) {
-          if (layouts[i].emphasis > layouts[challenger].emphasis) challenger = i;
-        }
-        focusCity = challenger;
-      }
-
-      function deckMetrics(count) {
-        const maxTotal = Math.min(metrics.w - 40, 1080);
-        let cardW = Math.min(metrics.w < 700 ? 156 : 228, metrics.w * 0.22);
-        let peek = count <= 1 ? 0 : Math.min(cardW * 0.36, (maxTotal - cardW) / (count - 1));
-        peek = Math.max(16, Math.min(metrics.w < 700 ? 32 : 74, peek));
-        let total = cardW + Math.max(0, count - 1) * peek;
-        if (total > maxTotal && count > 1) {
-          peek = Math.max(12, (maxTotal - cardW) / (count - 1));
-          total = cardW + (count - 1) * peek;
-        }
-        if (total > maxTotal) {
-          cardW = Math.max(96, maxTotal - Math.max(0, count - 1) * peek);
-          total = cardW + Math.max(0, count - 1) * peek;
-        }
-        const cardH = cardW * 1.18;
-        let y = -8;
-        const bottom = y + cardH / 2 + 78;
-        if (bottom > metrics.h / 2 - 20) y -= bottom - (metrics.h / 2 - 20);
-        return { cardW, cardH, peek, total, y };
-      }
-
-      function deckPose(index, count, deck) {
-        const left = -deck.total / 2 + deck.cardW / 2;
-        return {
-          x: left + index * deck.peek,
-          y: deck.y,
-          rot: 0,
-          w: deck.cardW,
-          h: deck.cardH,
-          opacity: 1,
-          z: count - index
-        };
-      }
-
-      function outwardPose(pose) {
-        return {
-          x: pose.x * 1.28,
-          y: pose.y + 24,
-          rot: pose.rot * 1.15,
-          w: pose.w * 0.86,
-          h: pose.h * 0.86,
-          opacity: 0,
-          z: 1
-        };
-      }
-
-      function restingLabelY() {
-        const count = Math.max.apply(null, CITIES.map((city) => city.images.length));
-        const deck = deckMetrics(count);
-        return deck.y + deck.cardH / 2 + (metrics.w < 700 ? 74 : 80);
-      }
-
-      function lerpPose(a, b, t) {
-        return {
-          x: lerp(a.x, b.x, t),
-          y: lerp(a.y, b.y, t),
-          rot: lerp(a.rot, b.rot, t),
-          w: lerp(a.w, b.w, t),
-          h: lerp(a.h, b.h, t),
-          opacity: lerp(a.opacity, b.opacity, t),
-          z: t < 0.45 ? a.z : b.z
-        };
-      }
-
-      function deckTargets(city) {
-        const layouts = orbitLayouts();
-        const images = CITIES[city].images;
-        const deck = deckMetrics(images.length);
-        const origin = layouts[city];
-        return allCards.map((card, index) => {
-          if (card.kind === "orbit") {
-            if (card.city === city) return deckPose(0, images.length, deck);
-            return outwardPose(layouts[card.city]);
-          }
-          const imageIndex = index - orbitCards.length + 1;
-          if (imageIndex < images.length) return deckPose(imageIndex, images.length, deck);
-          return hiddenPose(origin);
+      function renderHome() {
+        app.replaceChildren();
+        const grid = document.createElement("div");
+        grid.className = "photo-grid photo-grid--cities";
+        CITIES.forEach((city, index) => {
+          grid.append(card(city.images[0], city.name, "photo-label", () => openCity(index)));
         });
-      }
-
-      function orbitTargets() {
-        const layouts = orbitLayouts();
-        return allCards.map((card) => {
-          if (card.kind === "orbit") return layouts[card.city];
-          return hiddenPose(layouts[selected >= 0 ? selected : focusCity]);
+        const note = document.createElement("p");
+        note.className = "photo-note";
+        ["I mostly shoot with my iPhone.", "I also use digital camera - olympus omd em10."].forEach((line) => {
+          const span = document.createElement("span");
+          span.textContent = line;
+          note.append(span);
         });
+        app.append(grid, note);
+        document.body.classList.add("is-home");
+        document.title = "Photos — mevakaradayi";
       }
 
-      function applyPose(card, pose) {
-        const clickable = pose.opacity > 0.65 && (mode === "orbit" ? card.kind === "orbit" : mode === "deck");
-        card.el.style.width = pose.w + "px";
-        card.el.style.height = pose.h + "px";
-        card.el.style.opacity = String(pose.opacity);
-        card.el.style.zIndex = String(pose.z);
-        card.el.style.pointerEvents = clickable ? "auto" : "none";
-        card.el.style.transform =
-          "translate3d(" + (pose.x - pose.w / 2) + "px," + (pose.y - pose.h / 2) + "px,0) rotate(" + pose.rot + "deg)";
-      }
-
-      function render(now) {
-        metrics = measure();
-        fitArc();
-        const layouts = orbitLayouts();
-        if (mode === "orbit") updateFocus(layouts);
-
-        let poses;
-        if (mode === "orbit") {
-          poses = allCards.map((card) => {
-            if (card.kind === "orbit") return layouts[card.city];
-            return hiddenPose(layouts[focusCity]);
-          });
-        } else {
-          const t = ease((now - modeStart) / (mode === "gather" ? TIMING.gather : TIMING.disperse));
-          const target = mode === "disperse" ? orbitTargets() : deckTargets(selected);
-          if (mode === "deck") poses = target;
-          else poses = fromPoses.map((pose, index) => lerpPose(pose, target[index], t));
-          if ((mode === "gather" || mode === "disperse") && now - modeStart >= (mode === "gather" ? TIMING.gather : TIMING.disperse)) {
-            mode = mode === "gather" ? "deck" : "orbit";
-            if (mode === "orbit") {
-              selected = -1;
-              labelPhase = "show";
-              labelCity = focusCity;
-              applyLabel(focusCity);
-            }
-            poses = mode === "deck" ? deckTargets(selected) : orbitTargets();
-          }
-        }
-
-        document.body.classList.toggle("is-deck", mode === "deck" || mode === "gather");
-
-        if (mode === "deck") poses = fanOpen(poses);
-        else deckShift = 0;
-        const textY = restingLabelY() + (mode === "deck" ? deckShift * openAmount : 0);
-        allCards.forEach((card, index) => {
-          card.el.classList.toggle("is-picked", mode === "deck" && card === enlarged && poses[index].opacity > 0.5);
+      function renderCity(index) {
+        const city = CITIES[index];
+        app.replaceChildren();
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "photo-back";
+        back.textContent = "Photos";
+        back.addEventListener("click", goHome);
+        const heading = document.createElement("h1");
+        heading.className = "photo-city";
+        heading.textContent = city.name;
+        const grid = document.createElement("div");
+        grid.className = "photo-grid photo-grid--photos";
+        city.images.forEach((photo) => {
+          grid.append(card(photo, photo.caption, "photo-caption", () => openLightbox(photo, city.name)));
         });
-        poses.forEach((pose, index) => applyPose(allCards[index], pose));
-        copy.style.transform = "translate(-50%, 0) translateY(" + textY + "px)";
-        stage.classList.toggle("is-orbit", mode === "orbit");
-        stage.classList.toggle("is-held", mode === "deck");
-        const pinned = enlarged || (openAmount > 0.001 ? activeOpen : null);
-        let note = "";
-        if (mode === "deck" && pinned) note = pinned.caption || "";
-        else if (mode === "deck" && hovered && hovered.caption && parseFloat(hovered.el.style.opacity) > 0.5) note = hovered.caption;
-        if (note) desc.textContent = note;
-        stage.classList.toggle("is-note", note !== "");
-
-        if (mode === "orbit") {
-          if (labelPhase === "show" && focusCity !== labelCity) {
-            labelPhase = "out";
-            labelStart = now;
-          }
-          let opacity = 1;
-          if (labelPhase === "out") {
-            opacity = 1 - (now - labelStart) / LABEL_FADE;
-            if (now - labelStart >= LABEL_FADE) {
-              labelCity = focusCity;
-              applyLabel(labelCity);
-              labelPhase = "in";
-              labelStart = now;
-              opacity = 0;
-            }
-          } else if (labelPhase === "in") {
-            opacity = (now - labelStart) / LABEL_FADE;
-            if (now - labelStart >= LABEL_FADE) labelPhase = "show";
-          }
-          title.style.opacity = String(Math.max(0, Math.min(1, opacity)));
-        } else {
-          title.style.opacity = "1";
-        }
+        app.append(back, heading, grid);
+        document.body.classList.remove("is-home");
+        document.title = city.name + " — Photos";
       }
 
-      function snapshot() {
-        const layouts = orbitLayouts();
-        return allCards.map((card) => {
-          if (card.kind === "orbit") return layouts[card.city];
-          return hiddenPose(layouts[selected >= 0 ? selected : focusCity]);
-        });
+      function render() {
+        closeLightbox();
+        if (view.name === "city") renderCity(view.city);
+        else renderHome();
       }
 
-      function growPose(pose, card) {
-        if (pose.opacity < 0.5 || openAmount > 0.02) return pose;
-        const scale = 1 + card.lift * 0.08;
-        if (scale === 1) return pose;
-        return {
-          x: pose.x,
-          y: pose.y - card.lift * 6,
-          rot: pose.rot,
-          w: pose.w * scale,
-          h: pose.h * scale,
-          opacity: pose.opacity,
-          z: pose.z + Math.round(card.lift * 20)
-        };
+      function openCity(index) {
+        view = { name: "city", city: index };
+        history.pushState({ city: index }, "", "#city-" + index);
+        render();
+        window.scrollTo(0, 0);
       }
 
-      function captionClearY() {
-        const kicker = document.getElementById("kicker");
-        const bottom = kicker.getBoundingClientRect().bottom + 16;
-        return bottom - (metrics.h / 2 - 24);
+      function goHome() {
+        view = { name: "home" };
+        history.pushState({ home: true }, "", location.pathname + location.search);
+        render();
+        window.scrollTo(0, 0);
       }
 
-      function fanOpen(poses) {
-        if (!activeOpen || openAmount < 0.001) {
-          deckShift = 0;
-          return poses.map((pose, index) => growPose(pose, allCards[index]));
-        }
-        const pickedIndex = allCards.indexOf(activeOpen);
-        const origin = poses[pickedIndex];
-        const label = restingLabelY();
-        const maxShift = Math.max(0, metrics.h / 2 - 40 - label);
-        let bigH = Math.min(metrics.w * 0.52, metrics.h * 0.5, 560) * 1.22;
-        bigH = Math.min(bigH, metrics.h * 0.66);
-        const clearTop = captionClearY();
-        let shift = 0;
-        let photoBottom = label - 52;
-        let photoTop = photoBottom - bigH;
-        if (photoTop < clearTop) {
-          shift = Math.min(maxShift, clearTop - photoTop);
-          photoBottom += shift;
-          photoTop += shift;
-        }
-        if (photoTop < clearTop) {
-          photoTop = clearTop;
-          bigH = Math.max(140, photoBottom - photoTop);
-          photoTop = photoBottom - bigH;
-        }
-        const fittedW = bigH / 1.22;
-        const bigY = photoTop + bigH / 2 - shift;
-        deckShift = shift;
-        const drop = shift * openAmount;
-        const gap = fittedW / 2 + 36;
-        let leftDx = -80;
-        let rightDx = 80;
-        poses.forEach((pose, index) => {
-          if (pose.opacity < 0.5 || index === pickedIndex) return;
-          if (pose.x < origin.x) {
-            const rightEdge = pose.x + pose.w / 2;
-            leftDx = Math.min(leftDx, -gap - rightEdge);
-          } else {
-            const leftEdge = pose.x - pose.w / 2;
-            rightDx = Math.max(rightDx, gap - leftEdge);
-          }
-        });
-        return poses.map((pose, index) => {
-          if (pose.opacity < 0.5 || !origin) return pose;
-          if (index === pickedIndex) {
-            return {
-              x: lerp(pose.x, 0, openAmount),
-              y: lerp(pose.y, bigY, openAmount) + drop,
-              rot: lerp(pose.rot, 0, openAmount),
-              w: lerp(pose.w, fittedW, openAmount),
-              h: lerp(pose.h, bigH, openAmount),
-              opacity: 1,
-              z: 500
-            };
-          }
-          const dx = pose.x < origin.x ? leftDx : rightDx;
-          return {
-            x: pose.x + dx * openAmount,
-            y: pose.y + drop,
-            rot: pose.rot,
-            w: pose.w,
-            h: pose.h,
-            opacity: pose.opacity,
-            z: pose.z
-          };
-        });
-      }
-
-      function openCity(city) {
-        if (mode !== "orbit") return;
-        selected = city;
-        enlarged = null;
-        hovered = null;
-        labelCity = city;
-        labelPhase = "show";
-        applyLabel(city);
-        const images = CITIES[city].images;
-        usePhoto(orbitCards[city], images[0]);
-        extraCards.forEach((card, index) => {
-          if (index + 1 < images.length) usePhoto(card, images[index + 1]);
-        });
-        const layouts = orbitLayouts();
-        fromPoses = allCards.map((card, index) => {
-          if (card.kind === "orbit") return layouts[card.city];
-          return hiddenPose(layouts[city]);
-        });
-        mode = "gather";
-        modeStart = performance.now();
-      }
-
-      function closeDeck() {
-        if (mode !== "deck") return;
-        fromPoses = fanOpen(deckTargets(selected));
-        enlarged = null;
-        activeOpen = null;
-        openAmount = 0;
-        hovered = null;
-        mode = "disperse";
-        modeStart = performance.now();
-      }
-
-      function onCardClick(card) {
-        if (mode === "orbit" && card.kind === "orbit") {
-          openCity(card.city);
+      function readRoute() {
+        const match = /^#city-(\d+)$/.exec(location.hash);
+        if (!match) {
+          view = { name: "home" };
           return;
         }
-        if (mode !== "deck" || parseFloat(card.el.style.opacity) < 0.5) return;
-        enlarged = card;
+        const index = Number(match[1]);
+        view = CITIES[index] ? { name: "city", city: index } : { name: "home" };
       }
 
-      title.addEventListener("click", (event) => {
-        event.stopPropagation();
-        if (mode === "orbit") openCity(focusCity);
+      function openLightbox(photo, cityName) {
+        lightboxImg.src = photo.src;
+        lightboxImg.alt = photo.caption || cityName;
+        lightboxCaption.textContent = photo.caption || "";
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        lightboxImg.removeAttribute("src");
+        lightboxCaption.textContent = "";
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeLightbox();
+      });
+      window.addEventListener("popstate", () => {
+        readRoute();
+        render();
       });
 
-      document.addEventListener("click", () => {
-        if (mode === "deck") closeDeck();
-      });
-
-      function tick(now) {
-        if (!lastNow) lastNow = now;
-        const dt = Math.min(40, now - lastNow);
-        lastNow = now;
-        if (mode === "orbit" && !reduceMotion) orbitTime += dt;
-        if (enlarged) activeOpen = enlarged;
-        const openGoal = mode === "deck" && enlarged ? 1 : 0;
-        openAmount += (openGoal - openAmount) * 0.16;
-        if (Math.abs(openGoal - openAmount) < 0.004) openAmount = openGoal;
-        if (!enlarged && openAmount === 0) activeOpen = null;
-        allCards.forEach((card) => {
-          const goal = mode === "deck" && !enlarged && card === hovered ? 0.34 : 0;
-          card.lift += (goal - card.lift) * 0.22;
-          if (Math.abs(goal - card.lift) < 0.004) card.lift = goal;
-        });
-        render(now);
-        requestAnimationFrame(tick);
-      }
-
-      function showDeck(city) {
-        metrics = measure();
-        fitArc();
-        selected = city;
-        mode = "deck";
-        applyLabel(city);
-        const images = CITIES[city].images;
-        usePhoto(orbitCards[city], images[0]);
-        extraCards.forEach((card, index) => {
-          if (index + 1 < images.length) usePhoto(card, images[index + 1]);
-        });
-        const poses = deckTargets(city);
-        poses.forEach((pose, index) => applyPose(allCards[index], pose));
-        copy.style.transform = "translate(-50%, 0) translateY(" + restingLabelY() + "px)";
-        copy.style.opacity = "1";
-        stage.classList.add("is-ready", "is-held");
-        lastNow = performance.now();
-        requestAnimationFrame(tick);
-      }
-
-      function start() {
-        orbitCards.forEach((card, index) => usePhoto(card, CITIES[index].images[0]));
-        applyLabel(0);
-        CITIES.forEach((city) => {
-          city.images.forEach((photo) => {
-            const img = new Image();
-            img.src = photo.src;
-          });
-        });
-        const first = orbitCards.map((card) => new Promise((resolve) => {
-          const img = new Image();
-          img.onload = img.onerror = resolve;
-          img.src = card.img.getAttribute("src");
-        }));
-        Promise.race([
-          Promise.all(first),
-          new Promise((resolve) => setTimeout(resolve, 900))
-        ]).then(() => {
-          metrics = measure();
-          fitArc();
-          modeStart = performance.now();
-          lastNow = modeStart;
-          stage.classList.add("is-ready");
-          requestAnimationFrame(tick);
-        });
-      }
-
-      if (reduceMotion) showDeck(0);
-      else start();
+      readRoute();
+      render();
     </script>
   </body>
 </html>
