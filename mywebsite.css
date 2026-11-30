@@ -1399,6 +1399,10 @@ body.media-hub-page .films-exit {
   top: 1.05rem;
 }
 
+body.intro-page.musics-page .films-exit {
+  top: 1.45rem;
+}
+
 body.intro-page.films-page .films-exit img,
 body.intro-page.books-page .films-exit img,
 body.media-hub-page .films-exit img {
