@@ -1400,7 +1400,8 @@ body.media-hub-page .films-exit {
 }
 
 body.intro-page.films-page .films-exit img,
-body.intro-page.books-page .films-exit img {
+body.intro-page.books-page .films-exit img,
+body.media-hub-page .films-exit img {
   width: clamp(78px, 10.5vw, 120px);
 }
 
@@ -1943,17 +1944,16 @@ body.review-open .has-review:focus-within .flip__inner {
   }
 }
 
-/* Music page: custom background, radio (left), Spotify playlist (right) */
+/* Music page: films background, Spotify playlist centered */
 body.intro-page.musics-page {
-  background-image: url(musics_images/musics_background.jpg);
+  background-image: url(films_images/films_bakcground.png);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
-  align-items: stretch;
-  justify-content: flex-start;
-  padding-top: clamp(3.5rem, 8vh, 5rem);
-  padding-bottom: clamp(1rem, 3vh, 2rem);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -1965,51 +1965,30 @@ body.intro-page.musics-page {
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 100vw;
-  min-height: 0;
+  min-height: 100dvh;
   padding-inline: clamp(0.75rem, 3vw, 2rem);
   box-sizing: border-box;
 }
 
 .musics-stage {
   display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.75rem, 3vw, 2.5rem);
-  width: min(100%, 1100px);
-  min-height: min(68vh, 600px);
-}
-
-.musics-radio {
-  flex: 0 0 auto;
-  width: min(42vw, 380px);
-  max-width: 380px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translateX(clamp(-1rem, -4vw, -3rem));
-}
-
-.musics-radio img {
-  display: block;
   width: 100%;
-  height: auto;
-  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.45));
 }
 
 .musics-playlist {
-  flex: 1 1 auto;
-  min-width: 0;
   width: 100%;
-  max-width: min(52vw, 440px);
-  background-color: rgba(214, 194, 168, 0.94);
-  border: 1px solid rgba(120, 92, 68, 0.22);
+  max-width: min(92vw, 440px);
+  background-color: #e4cfc6;
+  background-image: url(books_images/books_background.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border: none;
   border-radius: 18px;
   padding: clamp(1rem, 2.5vw, 1.35rem);
   box-sizing: border-box;
-  transform: translateX(clamp(0.75rem, 2.75vw, 2.35rem));
 }
 
 .musics-playlist__embed {
@@ -2019,7 +1998,7 @@ body.intro-page.musics-page {
   height: min(52vh, 480px);
   border: 0;
   border-radius: 12px;
-  background: rgba(245, 238, 228, 0.95);
+  background: transparent;
 }
 
 @media (max-width: 768px) {
@@ -2027,24 +2006,8 @@ body.intro-page.musics-page {
     background-attachment: scroll;
   }
 
-  .musics-stage {
-    flex-direction: column;
-    align-items: center;
-    min-height: auto;
-    gap: clamp(1rem, 4vw, 1.75rem);
-    padding-inline: clamp(0.35rem, 1.5vw, 0.75rem);
-  }
-
-  .musics-radio {
-    width: min(58vw, 280px);
-    max-width: 280px;
-    transform: none;
-  }
-
   .musics-playlist {
-    width: 100%;
     max-width: min(100%, 420px);
-    transform: none;
   }
 
   .musics-playlist__embed {
