@@ -11,11 +11,21 @@
   </head>
   <body class="intro-page films-page">
     <a class="films-exit" href="Media.html" aria-label="Exit to Media"><img src="Images/exit_button.png" alt="" width="2172" height="724"></a>
+    <div class="years-picker" id="years-picker">
+      <button class="years-picker__button" type="button" aria-expanded="false" aria-controls="years-panel" aria-label="Choose year">
+        <img src="Images/years_button.png" alt="" width="1213" height="641">
+      </button>
+      <div class="years-picker__panel" id="years-panel" hidden>
+        <button type="button" class="years-picker__year" data-year="2026">2026</button>
+        <button type="button" class="years-picker__year" data-year="2027">2027</button>
+      </div>
+    </div>
 
     <main class="films-main">
       <header class="shelf-banner">
-        <img class="shelf-banner__title" src="Images/2026_films.png" alt="The films I've watched in 2026, along with my reviews" width="2171" height="724">
+        <img class="shelf-banner__title" id="shelf-banner-title" src="Images/2026_films.png" alt="The films I've watched in 2026, along with my reviews" width="2171" height="724">
       </header>
+      <p class="shelf-empty" id="shelf-empty" hidden>A new year, new films</p>
       <div class="films-main__rail-stage shelf-board">
         <div
           class="films-rail"
@@ -24,34 +34,34 @@
           aria-label="Film posters"
         >
           <div class="films-rail__track" id="films-track">
-            <div class="films-card" data-title="Dune Part III">
+            <div class="films-card" data-year="2026" data-title="Dune Part III">
               <img decoding="async" src="films_images/Dune_Part_Three.webp" width="450" height="650" alt="Dune Part III poster">
             </div>
-            <div class="films-card" data-title="Spirited Away">
+            <div class="films-card" data-year="2026" data-title="Spirited Away">
               <img decoding="async" src="films_images/spirited_away.jpg" width="450" height="650" alt="Spirited Away poster">
             </div>
-            <div class="films-card" data-title="Rocky">
+            <div class="films-card" data-year="2026" data-title="Rocky">
               <img decoding="async" src="films_images/rocky_movie_poster_.jpg" width="450" height="650" alt="Rocky poster">
             </div>
-            <div class="films-card" data-title="I Play Rocky">
+            <div class="films-card" data-year="2026" data-title="I Play Rocky">
               <img decoding="async" src="films_images/i_play_rocky.webp" width="450" height="650" alt="I Play Rocky poster">
             </div>
-            <div class="films-card" data-title="Wicker">
+            <div class="films-card" data-year="2026" data-title="Wicker">
               <img decoding="async" src="films_images/wicker.webp" width="450" height="650" alt="Wicker poster">
             </div>
-            <div class="films-card" data-title="Mr. Nobody">
+            <div class="films-card" data-year="2026" data-title="Mr. Nobody">
               <img decoding="async" src="films_images/mr.nobody.jpg" width="450" height="650" alt="Mr. Nobody poster">
             </div>
-            <div class="films-card" data-title="Party Girl">
+            <div class="films-card" data-year="2026" data-title="Party Girl">
               <img decoding="async" src="films_images/party_girl.jpg" width="450" height="650" alt="Party Girl poster">
             </div>
-            <div class="films-card" data-title="Sunrise on the Reaping">
+            <div class="films-card" data-year="2026" data-title="Sunrise on the Reaping">
               <img decoding="async" src="films_images/sunrise_on_the_reaping.jpeg" width="450" height="650" alt="Sunrise on the Reaping poster">
             </div>
-            <div class="films-card" data-title="Mockingjay Part II">
+            <div class="films-card" data-year="2026" data-title="Mockingjay Part II">
               <img decoding="async" src="films_images/mockingjay_part_2.webp" width="450" height="650" alt="Mockingjay Part II poster">
             </div>
-            <div class="films-card" data-title="Mockingjay Part I">
+            <div class="films-card" data-year="2026" data-title="Mockingjay Part I">
               <div class="review-source">
                 <p>I wish this film were only the weakest in the series because of how good the first two were, but unfortunately, it’s a bad film in its own right. I’m glad I didn’t watch it when it first came out. Had I watched it back when <em>The Hunger Games</em> meant so much to me, I would have been even more disappointed. What’s even more frustrating is that they decided to split a story that could have been told in a single film into two, presumably for commercial reasons. They had the material to make something genuinely good, yet chose to go down this route.</p>
                 <p>First of all, there was practically no action. The closest thing we got to an action sequence was Katniss running up a few flights of stairs to look her sister and rescue a cat. Both the scenes and the dialogue lacked depth. Was it really necessary for the characters to verbalize things that had been obvious to the audience from the beginning, as though they had just experienced some profound revelation? I’m referring particularly to the scene where Katniss plays with the cat using a flashlight.</p>
@@ -60,14 +70,14 @@
               </div>
               <img decoding="async" src="films_images/mockingjay_part_I.jpeg" width="450" height="650" alt="Mockingjay Part I poster">
             </div>
-            <div class="films-card" data-title="Catching Fire">
+            <div class="films-card" data-year="2026" data-title="Catching Fire">
               <div class="review-source">
                 <p>Although this film is just as good as the first, for some reason, I still find the first one slightly better. What I found most lacking in this film was the portrayal of Katniss and Peeta growing closer and the gradual deepening of their emotional bond. This film was particularly important in developing their relationship and laying the emotional groundwork for the subsequent films, but unfortunately, it doesn’t quite succeed in doing so.</p>
                 <p>As a result, Katniss’s intense concern for Peeta and her sense of helplessness in <em>Mockingjay – Part 1</em> didn’t really resonate with me. I don’t think the film adequately conveys when or how their bond became so deep. Of course, I can draw my own conclusions about how their relationship developed, but rather than having to fill in those gaps myself as a viewer, I would have liked to feel that connection more strongly through the film’s narrative and the interactions between the characters.</p>
               </div>
               <img decoding="async" src="films_images/catching_fire.jpg" width="450" height="650" alt="Catching Fire poster">
             </div>
-            <div class="films-card" data-title="The Hunger Games">
+            <div class="films-card" data-year="2026" data-title="The Hunger Games">
               <div class="review-source">
                 <p>With the release of the new film, we decided to rewatch the entire series before going to the cinema. There were also a few films in the series that I hadn’t seen before. <em>The Hunger Games</em> holds a special place in my heart. When I was in middle school, someone had bought the books, and they were passed around among a group of girls. I was one of those girls. It was the first dystopian science fiction novel I ever read. I don’t remember who the book belonged to, but I still vividly remember the moment it found its way into my hands.</p>
                 <p>I genuinely love the first film. It already holds a special place in my heart, but after watching the rest of the series, I think it’s also the best. My only criticism of the film is that its soundtrack is somewhat underwhelming. Apart from Anthem of Panem, there wasn’t any music that drew me in or stayed with me.</p>
@@ -76,19 +86,19 @@
               </div>
               <img decoding="async" src="films_images/the_hunger_games.png" width="450" height="650" alt="The Hunger Games poster">
             </div>
-            <div class="films-card" data-title="Blade Runner 2049">
+            <div class="films-card" data-year="2026" data-title="Blade Runner 2049">
               <img decoding="async" src="films_images/blade_runner_2049.jpg" width="450" height="650" alt="Blade Runner 2049 poster">
             </div>
-            <div class="films-card" data-title="Wild Horse Nine">
+            <div class="films-card" data-year="2026" data-title="Wild Horse Nine">
               <img decoding="async" src="films_images/wild_horse_nine.jpg" width="450" height="650" alt="Wild Horse Nine poster">
             </div>
-            <div class="films-card" data-title="Wildwood">
+            <div class="films-card" data-year="2026" data-title="Wildwood">
               <img decoding="async" src="films_images/wildwood.jpg" width="450" height="650" alt="Wildwood poster">
             </div>
-            <div class="films-card" data-title="The Menu">
+            <div class="films-card" data-year="2026" data-title="The Menu">
               <img decoding="async" src="films_images/the_menu.jpg" width="450" height="650" alt="The Menu poster">
             </div>
-            <div class="films-card" data-title="Practical Magic">
+            <div class="films-card" data-year="2026" data-title="Practical Magic">
               <div class="review-source">
                 <p>I watched this film with high hopes, only to end up disappointed. The funny thing is, my expectations weren’t even that high to begin with, so I can’t really blame it on having built the film up too much in my head.</p>
                 <p>The film is based on a book, which makes sense because you know when someone asks what you’re reading, especially when it’s a long book, and you try to sum it up in a minute, but you can’t quite figure out what to include, so you end up skipping over things and jumping from one part to another? That’s pretty much what this film felt like.</p>
@@ -96,13 +106,13 @@
               </div>
               <img decoding="async" src="films_images/practical_magic.jpg" width="450" height="650" alt="Practical Magic poster">
             </div>
-            <div class="films-card" data-title="Weapons">
+            <div class="films-card" data-year="2026" data-title="Weapons">
               <img decoding="async" src="films_images/weapons.webp" width="450" height="650" alt="Weapons poster">
             </div>
-            <div class="films-card" data-title="Blade Runner">
+            <div class="films-card" data-year="2026" data-title="Blade Runner">
               <img decoding="async" src="films_images/blade_runner.jpg" width="450" height="650" alt="Blade Runner poster">
             </div>
-            <div class="films-card" data-title="The Nightmare Before Christmas">
+            <div class="films-card" data-year="2026" data-title="The Nightmare Before Christmas">
               <div class="review-source">
                 <p><em>The Nightmare Before Christmas</em> is so visually captivating that I want to watch it again and again, just to take in every detail of how its characters and settings are designed and brought to life. There is so much imagination behind it, and the story makes it all the more enjoyable.</p>
                 <p>We follow Jack, the Pumpkin King of Halloween Town, as he goes through an existential crisis and longs for something different. Then there is Sally. She wants to experience more of the world but is trapped in her creator’s home. Both Jack and Sally long for new experiences, and I think that shared desire connects them.</p>
@@ -110,7 +120,7 @@
               </div>
               <img decoding="async" src="films_images/the_nightmare_before_christmas.jpg" width="450" height="650" alt="The Nightmare Before Christmas poster">
             </div>
-            <div class="films-card" data-title="The Usual Suspects">
+            <div class="films-card" data-year="2026" data-title="The Usual Suspects">
               <div class="review-source">
                 <p>I feel lucky to have made it this far without having <em>The Usual Suspects</em> spoiled for me. Knowing the twist beforehand would take so much away from the experience. Even so, I guessed the ending very early on.</p>
                 <p>As the film built up the mystery surrounding Keyser Söze, the camera’s attention to his walk made me think of Verbal Kint’s distinctive limp. I started to suspect that Verbal was faking his disability and might be making up the story too.</p>
@@ -118,7 +128,7 @@
               </div>
               <img decoding="async" src="films_images/the_usual_suspects.jpg" width="450" height="650" alt="The Usual Suspects poster">
             </div>
-            <div class="films-card" data-title="Corpse Bride">
+            <div class="films-card" data-year="2026" data-title="Corpse Bride">
               <div class="review-source">
                 <p>At the beginning of <em>Corpse Bride</em>, I thought the film would focus on Victor and Victoria’s story. Both have strict parents who care little about what their children want, especially when it comes to marriage. They treat marriage as a business transaction, which is hardly surprising given the film’s Victorian setting. Victor and Victoria are both nervous, each carrying their own fears about marrying someone they barely know.</p>
                 <p>But their relationship is not the heart of the film. There is also Emily, the corpse bride, who continues to carry the dreams she had before she died. Even in death, she feels the pain of those unfulfilled dreams, a longing that survives in a body without a beating heart.</p>
@@ -127,7 +137,7 @@
               </div>
               <img decoding="async" src="films_images/Corpse_Bride.jpg" width="450" height="650" alt="Corpse Bride poster">
             </div>
-            <div class="films-card" data-title="Godzilla Minus Zero">
+            <div class="films-card" data-year="2026" data-title="Godzilla Minus Zero">
               <div class="review-source">
                 <p>I hadn’t seen the first film, but when some friends invited us to the movies, we decided to watch this one together. I was familiar with Godzilla, though I’m not sure I’d ever watched a Godzilla movie before.</p>
                 <p>The first film won an Oscar for Best Visual Effects, but some of the effects in this one, especially during the motorcycle scenes, took me out of the story. The monster scenes, however, looked impressive.</p>
@@ -136,7 +146,7 @@
               </div>
               <img decoding="async" src="films_images/godzilla.jpg" width="450" height="650" alt="Godzilla Minus Zero poster">
             </div>
-            <div class="films-card" data-title="Oldboy">
+            <div class="films-card" data-year="2026" data-title="Oldboy">
               <div class="review-source">
                 <p><em>Oldboy</em> was the most disturbing film I’ve ever watched.</p>
                 <p>I’m not even sure whether there was supposed to be some deeper meaning behind it. And even if there was, I honestly can’t imagine what it might be. To me, it felt as though the filmmakers simply set out to make the most disturbing film they possibly could.</p>
@@ -144,7 +154,7 @@
               </div>
               <img decoding="async" src="films_images/oldboy.jpg" width="450" height="650" alt="Oldboy poster">
             </div>
-            <div class="films-card" data-title="The Sixth Sense">
+            <div class="films-card" data-year="2026" data-title="The Sixth Sense">
               <div class="review-source">
                 <p><em>The Sixth Sense</em> has one of those twist endings that completely changes your perspective on the story.</p>
                 <p>I watched the film mainly for its mystery, but some of its more heartfelt scenes gave it the feel of a completely different genre. Because of that, the mysterious atmosphere gradually lost some of its effect on me.</p>
@@ -153,7 +163,7 @@
               </div>
               <img decoding="async" src="films_images/the_sixth_sense.jpg" width="450" height="650" alt="The Sixth Sense poster">
             </div>
-            <div class="films-card" data-title="Inception">
+            <div class="films-card" data-year="2026" data-title="Inception">
               <div class="review-source">
                 <p>In <em>Inception</em>, we’re introduced to a reality where dreams exist within dreams, and people can enter, control, and shape them however they want. It’s essentially a heavily distorted version of our own reality.</p>
                 <p>After watching the film, I did a little searching on Reddit and came across so many discussions about what certain scenes actually meant, whether something was real, and what the filmmakers were trying to suggest. Personally, what I appreciated most was the film’s originality. I found the questions it raised about ultimate reality and how ideas shape our perception of reality fascinating.</p>
@@ -161,7 +171,7 @@
               </div>
               <img decoding="async" src="films_images/inception.jpg" width="450" height="650" alt="Inception poster">
             </div>
-            <div class="films-card" data-title="You Can See Everything">
+            <div class="films-card" data-year="2026" data-title="You Can See Everything">
               <div class="review-source">
                 <p>Even though it was almost three hours long, I completely lost track of time while watching it. In fact, I didn’t even know the film was three hours long when I went to the theater. I only realized it afterward, when a friend mentioned its runtime while we were talking about it. The fact that it managed to hold my attention for three whole hours is an achievement in itself.</p>
                 <p>When I first came across this project, I thought they were making a film about Elizabeth Holmes. I didn’t know A24 was involved either. But later, when I found out that it wasn’t a film but a documentary produced by A24, I became interested. Actually, I decided to watch it not so much because I was interested in Elizabeth Holmes’s story but because I was curious to see what kind of production A24 had put together. There are also plenty of people who were already familiar with Nathan Fielder and watched it specifically because of him, but this was my first introduction to his work.</p>
@@ -172,10 +182,10 @@
               </div>
               <img decoding="async" src="films_images/You_Can_See_Everything_poster.jpeg.webp" width="450" height="650" alt="You Can See Everything poster">
             </div>
-            <div class="films-card" data-title="Coco">
+            <div class="films-card" data-year="2026" data-title="Coco">
               <img decoding="async" src="films_images/coco.webp" width="450" height="650" alt="Coco poster">
             </div>
-            <div class="films-card" data-title="The House">
+            <div class="films-card" data-year="2026" data-title="The House">
               <div class="review-source">
                 <p>I watched The House after seeing it recommended by <a href="https://www.instagram.com/gunsfilms/" target="_blank" rel="noopener noreferrer">gunsfilms</a>. She made a post saying, “If you liked Coraline, you might like these too.”</p>
                 <p>My introduction to Coraline, though, was completely accidental. I had seen a few things about the film before, but it had never really caught my attention. I just didn’t think it would be something I’d particularly enjoy.</p>
@@ -187,7 +197,7 @@
               </div>
               <img decoding="async" src="films_images/The_House.jpg" width="450" height="650" alt="The House poster">
             </div>
-            <div class="films-card" data-title="Digger">
+            <div class="films-card" data-year="2026" data-title="Digger">
               <div class="review-source">
                 <p>The film is so much more than what the trailer leads you to expect. I actually think it was a great decision not to give too much away, because watching everything unfold without knowing what you’re really looking at, and then experiencing those moments of realization, is an essential part of the film itself.</p>
                 <p>The cinematography captures these feelings beautifully. At first, the film has a colder atmosphere, somewhat reminiscent of Yorgos Lanthimos’s films. Seeing Digger Rockwell (Tom Cruise) in this setting, wearing a cowboy hat and boots and speaking with a strange Southern accent, made me wonder, "What kind of film are we watching? Where is all of this going?" But as the story unfolds, we begin to understand how the scenes that initially seemed disconnected fit into the larger narrative. Especially in the final moments, as the peculiar world in which the story takes place becomes more clearly defined, the colors, visuals, and details all come together to form a cohesive whole.</p>
@@ -198,7 +208,7 @@
               </div>
               <img decoding="async" src="films_images/digger.jpg" width="450" height="650" alt="Digger poster">
             </div>
-            <div class="films-card" data-title="Primetime">
+            <div class="films-card" data-year="2026" data-title="Primetime">
               <div class="review-source">
                 <p>A lot of the criticism I’ve seen about the film revolves around who the real villain is, or whether the film is trying to make us sympathize with predators. But I didn’t feel that the film was trying to create a villain or encourage us to sympathize with predators and see them as victims. I don’t think showing the human side of a character necessarily means justifying or excusing their actions. In fact, one of my favorite things about the film was how it encouraged us to look beyond simply labeling characters as good or bad.</p>
                 <p>I think one of the reasons people see Chris Hansen (Robert Pattinson) as the villain is that he comes across as a bit of a psychopath. But Hansen is going through one of the most stressful periods of both his professional and personal life. To me, it seems natural that someone in that situation would experience more intense emotional ups and downs. When the difficulties in his personal life collide with the pressures of his work, I find it hard to judge his emotional breakdowns without considering the circumstances he’s in. So, watching him in those moments didn’t exactly make me think, "Wow, Chris Hansen is a complete psychopath." If anything, he felt more human to me. What I saw was someone struggling to deal with his emotions.</p>
@@ -208,103 +218,103 @@
               </div>
               <img decoding="async" src="films_images/pimetime.jpg" width="450" height="650" alt="Primetime poster">
             </div>
-            <div class="films-card" data-title="9">
+            <div class="films-card" data-year="2026" data-title="9">
               <img decoding="async" src="films_images/9_poster.jpg" width="450" height="650" alt="9 poster">
             </div>
-            <div class="films-card" data-title="The Odyssey">
+            <div class="films-card" data-year="2026" data-title="The Odyssey">
               <img decoding="async" src="films_images/the_odyssey.webp" width="450" height="650" alt="The Odyssey poster">
             </div>
-            <div class="films-card" data-title="Coraline">
+            <div class="films-card" data-year="2026" data-title="Coraline">
               <img decoding="async" src="films_images/coraline.webp" width="450" height="650" alt="Coraline poster">
             </div>
-            <div class="films-card" data-title="Your Name">
+            <div class="films-card" data-year="2026" data-title="Your Name">
               <img decoding="async" src="films_images/your_name.jpg" width="450" height="650" alt="Your Name poster">
             </div>
-            <div class="films-card" data-title="Spiderman Brand New Day">
+            <div class="films-card" data-year="2026" data-title="Spiderman Brand New Day">
               <img decoding="async" src="films_images/spiderman_brand_new_day.png" width="450" height="650" alt="Spiderman Brand New Dayposter">
             </div>
-            <div class="films-card" data-title="The Dark Knight">
+            <div class="films-card" data-year="2026" data-title="The Dark Knight">
               <img decoding="async" src="films_images/the_dark_knight.jpg" width="450" height="650" alt="The Dark Knight poster">
             </div>
-            <div class="films-card" data-title="The Batman Begins">
+            <div class="films-card" data-year="2026" data-title="The Batman Begins">
               <img decoding="async" src="films_images/Batman_Begins_Poster.jpg" width="450" height="650" alt="The Batman Begins poster">
             </div>
-            <div class="films-card" data-title="Obsession">
+            <div class="films-card" data-year="2026" data-title="Obsession">
               <img decoding="async" src="films_images/Obsession.jpg" width="450" height="650" alt="Obsession poster">
             </div>
-            <div class="films-card" data-title="Sicario">
+            <div class="films-card" data-year="2026" data-title="Sicario">
               <img loading="lazy" decoding="async" src="films_images/sicario_film_poster.jpg" width="450" height="650" alt="Sicario poster">
             </div>
-            <div class="films-card" data-title="The Royal Tenenbaums">
+            <div class="films-card" data-year="2026" data-title="The Royal Tenenbaums">
               <img loading="lazy" decoding="async" src="films_images/the Royal Tenenbaums.jpg" width="450" height="650" alt="The Royal Tenenbaums poster">
             </div>
-            <div class="films-card" data-title="Poor Things">
+            <div class="films-card" data-year="2026" data-title="Poor Things">
               <img loading="lazy" decoding="async" src="films_images/poor_things.webp" width="450" height="650" alt="Poor Things poster">
             </div>
-            <div class="films-card" data-title="Hamnet">
+            <div class="films-card" data-year="2026" data-title="Hamnet">
               <img loading="lazy" decoding="async" src="films_images/hamnet_film_poster.jpg" width="450" height="650" alt="Hamnet poster">
             </div>
-            <div class="films-card" data-title="Frankenstein">
+            <div class="films-card" data-year="2026" data-title="Frankenstein">
               <img loading="lazy" decoding="async" src="films_images/frankenstein_film_poster.jpg" width="450" height="650" alt="Frankenstein poster">
             </div>
-            <div class="films-card" data-title="Bugonia">
+            <div class="films-card" data-year="2026" data-title="Bugonia">
               <img loading="lazy" decoding="async" src="films_images/Bugonia_film_poster.jpg" width="450" height="650" alt="Bugonia poster">
             </div>
-            <div class="films-card" data-title="One Battle After Another">
+            <div class="films-card" data-year="2026" data-title="One Battle After Another">
               <img loading="lazy" decoding="async" src="films_images/One_Battle_After_Another.jpg" width="450" height="650" alt="One Battle After Another poster">
             </div>
-            <div class="films-card" data-title="Ölü Deniz">
+            <div class="films-card" data-year="2026" data-title="Ölü Deniz">
               <img loading="lazy" decoding="async" src="films_images/ölü_deniz.jpg" width="450" height="650" alt="Ölü Deniz poster">
             </div>
-            <div class="films-card" data-title="A Quiet Place 2">
+            <div class="films-card" data-year="2026" data-title="A Quiet Place 2">
               <img loading="lazy" decoding="async" src="films_images/a_quiet_place_2.jpg" width="450" height="650" alt="A Quiet Place poster">
             </div>
-            <div class="films-card" data-title="A Quiet Place">
+            <div class="films-card" data-year="2026" data-title="A Quiet Place">
               <img loading="lazy" decoding="async" src="films_images/quiet_place.jpg" width="450" height="650" alt="Quiet Place poster">
             </div>
-            <div class="films-card" data-title="The Sheep Detectives">
+            <div class="films-card" data-year="2026" data-title="The Sheep Detectives">
               <img loading="lazy" decoding="async" src="films_images/sheep_detectives_film_poster.webp" width="450" height="650" alt="The Sheep Detectives poster">
             </div>
-          <div class="films-card" data-title="Coco Before Chanel">
+          <div class="films-card" data-year="2026" data-title="Coco Before Chanel">
             <img loading="lazy" decoding="async" src="films_images/coco_before_chanel.webp" width="450" height="650" alt="Coco Before Chanel poster">
           </div>
-          <div class="films-card" data-title="Sentimental Value">
+          <div class="films-card" data-year="2026" data-title="Sentimental Value">
             <img loading="lazy" decoding="async" src="films_images/SENTIMENTAL_VALUE_Poster.jpg" width="450" height="650" alt="Sentimental Value poster">
           </div>
-          <div class="films-card" data-title="The Devil Wears Prada">
+          <div class="films-card" data-year="2026" data-title="The Devil Wears Prada">
             <img loading="lazy" decoding="async" src="films_images/the_devil_wears_prada.jpg" width="450" height="650" alt="The Devil Wears Prada poster">
           </div>
-          <div class="films-card" data-title="Üç Kağıtçı">
+          <div class="films-card" data-year="2026" data-title="Üç Kağıtçı">
             <img loading="lazy" decoding="async" src="films_images/uc_kagitci_film_posteri.jpg" width="450" height="650" alt="Uc Kagitci poster">
           </div>
-          <div class="films-card" data-title="Soul">
+          <div class="films-card" data-year="2026" data-title="Soul">
             <img loading="lazy" decoding="async" src="films_images/soul_film_poster.webp" width="450" height="650" alt="Soul poster">
           </div>
-          <div class="films-card" data-title="Dune Part II">
+          <div class="films-card" data-year="2026" data-title="Dune Part II">
             <img loading="lazy" decoding="async" src="films_images/dune_partII.webp" width="450" height="650" alt="Dune Part II poster">
           </div>
-          <div class="films-card" data-title="Dune Part I">
+          <div class="films-card" data-year="2026" data-title="Dune Part I">
             <img loading="lazy" decoding="async" src="films_images/dune_partI.jpg" width="450" height="650" alt="Dune Part I poster">
           </div>
-          <div class="films-card" data-title="The Drama">
+          <div class="films-card" data-year="2026" data-title="The Drama">
             <img loading="lazy" decoding="async" src="films_images/the_drama.webp" width="450" height="650" alt="The Drama poster">
           </div>
-          <div class="films-card" data-title="Hoppers">
+          <div class="films-card" data-year="2026" data-title="Hoppers">
             <img loading="lazy" decoding="async" src="films_images/hoppers.webp" width="450" height="650" alt="Hoppers poster">
           </div>
-          <div class="films-card" data-title="Project Hail Mary">
+          <div class="films-card" data-year="2026" data-title="Project Hail Mary">
             <img loading="lazy" decoding="async" src="films_images/project_hailmary.jpeg" width="450" height="650" alt="Project Hail Mary poster">
           </div>
-          <div class="films-card" data-title="Goat">
+          <div class="films-card" data-year="2026" data-title="Goat">
             <img loading="lazy" decoding="async" src="films_images/goat.jpg" width="450" height="650" alt="Goat poster">
           </div>
-          <div class="films-card" data-title="Undertone">
+          <div class="films-card" data-year="2026" data-title="Undertone">
             <img loading="lazy" decoding="async" src="films_images/undertone.jpeg" width="450" height="650" alt="Undertone poster">
           </div>
-          <div class="films-card" data-title="Marty Supreme">
+          <div class="films-card" data-year="2026" data-title="Marty Supreme">
             <img loading="lazy" decoding="async" src="films_images/marty_supreme.webp" width="450" height="650" alt="Marty Supreme poster">
           </div>
-          <div class="films-card" data-title="Wuthering Heights">
+          <div class="films-card" data-year="2026" data-title="Wuthering Heights">
             <img loading="lazy" decoding="async" src="films_images/wuthering_heights.webp" width="450" height="650" alt="Wuthering Heights poster">
           </div>
           </div>
@@ -312,5 +322,6 @@
       </div>
     </main>
     <script src="reviews.js?v=3"></script>
+    <script src="years.js?v=3"></script>
   </body>
 </html>

@@ -11,11 +11,21 @@
   </head>
   <body class="intro-page books-page">
     <a class="films-exit" href="Media.html" aria-label="Exit to Media"><img src="Images/exit_button.png" alt="" width="2172" height="724"></a>
+    <div class="years-picker" id="years-picker">
+      <button class="years-picker__button" type="button" aria-expanded="false" aria-controls="years-panel" aria-label="Choose year">
+        <img src="Images/years_button.png" alt="" width="1213" height="641">
+      </button>
+      <div class="years-picker__panel" id="years-panel" hidden>
+        <button type="button" class="years-picker__year" data-year="2026">2026</button>
+        <button type="button" class="years-picker__year" data-year="2027">2027</button>
+      </div>
+    </div>
 
     <main class="books-main">
       <header class="shelf-banner">
-        <img class="shelf-banner__title" src="Images/2026_books.png" alt="The books I've read in 2026, along with my reviews" width="2171" height="724">
+        <img class="shelf-banner__title" id="shelf-banner-title" src="Images/2026_books.png" alt="The books I've read in 2026, along with my reviews" width="2171" height="724">
       </header>
+      <p class="shelf-empty" id="shelf-empty" hidden>A new year, new books</p>
       <div class="books-main__stage shelf-board">
         <div
           class="books-rail"
@@ -24,7 +34,7 @@
           aria-label="Book covers"
         >
           <div class="books-rail__track" id="books-track">
-            <div class="books-card" data-title="Çocukluğun Soğuk Geceleri">
+            <div class="books-card" data-year="2026" data-title="Çocukluğun Soğuk Geceleri">
               <div class="books-card__inner">
                 <img
                   src="books_images/çocukluğunun_soğuk_geceleri.jpg"
@@ -36,7 +46,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="The Devil's Treasure">
+            <div class="books-card" data-year="2026" data-title="The Devil's Treasure">
               <div class="review-source">
                 <p><em>“the social clothing with which we dress our raw, unknowable selves, searching for a form that will be recognized and understood by others, that can move in the world, love and be loved. Some people are very skilled at this, some are not at all. But how peculiar that it is so important; how terrible the loneliness and suffering that comes from simply getting the outfit wrong.”</em></p>
               </div>
@@ -51,7 +61,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="She Who Remains">
+            <div class="books-card" data-year="2026" data-title="She Who Remains">
               <div class="books-card__inner">
                 <img
                   src="books_images/she_who_remains.jpg"
@@ -63,7 +73,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Korkuyu Beklerken">
+            <div class="books-card" data-year="2026" data-title="Korkuyu Beklerken">
               <div class="books-card__inner">
                 <img
                   src="books_images/korkuyu_beklerken.jpg"
@@ -75,7 +85,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="The Burnout Society">
+            <div class="books-card" data-year="2026" data-title="The Burnout Society">
               <div class="books-card__inner">
                 <img
                   src="books_images/the_burnout_society.jpg"
@@ -87,7 +97,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Kadının Adı Yok">
+            <div class="books-card" data-year="2026" data-title="Kadının Adı Yok">
               <div class="review-source">
                 <p>The book explores real issues that women face in their everyday lives, yet I found its treatment of these issues rather shallow. I can understand why it caused such a stir when it was first published in 1987. Given the social climate of the time, it’s hardly surprising that it was even banned for a while.</p>
                 <p>The book addresses topics that would have been considered quite provocative back then, from women’s sexuality to the ways in which they challenge the boundaries imposed on them by society. Being bold for its time doesn’t necessarily mean it explores its themes in any real depth. For me, this is where the book falls short.</p>
@@ -104,7 +114,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Nothing More Than Murder">
+            <div class="books-card" data-year="2026" data-title="Nothing More Than Murder">
               <div class="books-card__inner">
                 <img
                   src="books_images/nothing_more_than_murder.jpeg"
@@ -116,7 +126,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="His Name Was Death">
+            <div class="books-card" data-year="2026" data-title="His Name Was Death">
               <div class="review-source">
                 <p>It was an easy to read, fast paced thriller. At first, the story seemed to revolve around the main character killing people and being forced to kill more as events unfolded. However, a plot twist in the final two pages took the story in an unexpected direction and delivered a surprising ending.</p>
                 <p>Still, there were some gaps in the story. The plot didn’t feel particularly well-constructed, and the more I thought about it, the more I started noticing small plot holes. Despite that, it was an enjoyable read, especially since I was in the mood for a short, gripping thriller.</p>
@@ -132,7 +142,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="The Song of Stork and Dromedary">
+            <div class="books-card" data-year="2026" data-title="The Song of Stork and Dromedary">
               <div class="review-source">
                 <p>I particularly enjoyed the way the story was structured. I imagine it can’t be easy to construct a narrative made up of interconnected stories spanning three hundred years. And exploring similar situations and emotions across different periods in each of these stories makes the task even more complicated.</p>
                 <p>I love reading books that allow us to see events through the lives of different characters and from shifting perspectives. This book offers plenty of that. We encounter different interpretations of the same events and witness how people living centuries apart can experience remarkably similar emotions. With its Gothic atmosphere, it was also a perfect read for October. Some parts of the book were quite disturbing, but because they served a purpose within the larger narrative, the discomfort they initially created gradually gave way to other emotions as I continued reading.</p>
@@ -156,7 +166,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="poemcrazy">
+            <div class="books-card" data-year="2026" data-title="poemcrazy">
               <div class="review-source">
                 <p>I’m not someone who regularly reads poetry. I don’t actively seek it out, but when I happen to come across it, I’ll give it a try. I came across Falling Toward the Moon at a Little Free Library, and I discovered this book in much the same way.</p>
                 <p>I doubt this book will leave a lasting impression on me, but it did spark an interest in reading more about writing. I liked that it inspired me to explore something new, though not necessarily because I was particularly moved by the book itself. I’m not entirely sure what it was about the book that made me feel this way. Maybe it was simply the fact that poetry plays such a central role in the author’s life.</p>
@@ -173,7 +183,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Small Things Like These">
+            <div class="books-card" data-year="2026" data-title="Small Things Like These">
               <div class="books-card__inner">
                 <img
                   src="books_images/small_things_like_these.jpg"
@@ -185,7 +195,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="The Borrowers">
+            <div class="books-card" data-year="2026" data-title="The Borrowers">
               <div class="books-card__inner">
                 <img
                   src="books_images/the_borrowers.jpg"
@@ -197,7 +207,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Putting Myself Together">
+            <div class="books-card" data-year="2026" data-title="Putting Myself Together">
               <div class="books-card__inner">
                 <img
                   src="books_images/putting_myself_together.avif"
@@ -209,7 +219,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Falling Toward the Moon">
+            <div class="books-card" data-year="2026" data-title="Falling Toward the Moon">
               <div class="books-card__inner">
                 <img
                   src="books_images/falling_toward_the_moon.jpg"
@@ -221,7 +231,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Kör Baykuş">
+            <div class="books-card" data-year="2026" data-title="Kör Baykuş">
               <div class="books-card__inner">
                 <img
                   src="books_images/kör_baykus.jpeg"
@@ -233,7 +243,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Coraline">
+            <div class="books-card" data-year="2026" data-title="Coraline">
               <div class="books-card__inner">
                 <img
                   src="books_images/coraline.jpeg"
@@ -245,7 +255,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="The Anthropologists">
+            <div class="books-card" data-year="2026" data-title="The Anthropologists">
               <div class="books-card__inner">
                 <img
                   src="books_images/the_anthropologists.jpg"
@@ -257,7 +267,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="On Earth as it is Beneath the Surface">
+            <div class="books-card" data-year="2026" data-title="On Earth as it is Beneath the Surface">
               <div class="books-card__inner">
                 <img
                   src="books_images/on_earth_as_it_is_beneath.jpg"
@@ -269,7 +279,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="The Things We Never Say">
+            <div class="books-card" data-year="2026" data-title="The Things We Never Say">
               <div class="books-card__inner">
                 <img
                   src="books_images/the_things_we_never_say.jpg"
@@ -281,7 +291,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Belirsiz Geçmiş Zaman">
+            <div class="books-card" data-year="2026" data-title="Belirsiz Geçmiş Zaman">
               <div class="books-card__inner">
                 <img
                   src="books_images/belirsiz_gecmis_zaman.jpeg"
@@ -293,7 +303,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Doğu Ekspresinde Cinayet">
+            <div class="books-card" data-year="2026" data-title="Doğu Ekspresinde Cinayet">
               <div class="books-card__inner">
                 <img
                   src="books_images/agatha_christie.jpg"
@@ -305,7 +315,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Social and Cultural Anthropology">
+            <div class="books-card" data-year="2026" data-title="Social and Cultural Anthropology">
               <div class="books-card__inner">
                 <img
                   src="books_images/social_and_cultural_anthropology.jpg"
@@ -317,7 +327,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Style by Kate Spade">
+            <div class="books-card" data-year="2026" data-title="Style by Kate Spade">
               <div class="books-card__inner">
                 <img
                   src="books_images/style by kate spade.jpg"
@@ -330,7 +340,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="The Grapes of Wrath">
+            <div class="books-card" data-year="2026" data-title="The Grapes of Wrath">
                 <div class="books-card__inner">
                 <img
                   src="books_images/STEINBECK CENTENNIAL EDITION.jpg"
@@ -343,7 +353,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="84 Charing Cross Road">
+            <div class="books-card" data-year="2026" data-title="84 Charing Cross Road">
               <div class="books-card__inner">
                 <img
                   src="books_images/84_charing_cross_road.jpg"
@@ -356,7 +366,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="The White Album">
+            <div class="books-card" data-year="2026" data-title="The White Album">
               <div class="books-card__inner">
                 <img
                   src="books_images/the_white_album_book_cover.jpg"
@@ -369,7 +379,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="My Brilliant Friend">
+            <div class="books-card" data-year="2026" data-title="My Brilliant Friend">
               <div class="books-card__inner">
                 <img
                   src="books_images/my_brilliant_friend_book_cover.jpg"
@@ -382,7 +392,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="Peace">
+            <div class="books-card" data-year="2026" data-title="Peace">
               <div class="books-card__inner">
                 <img
                   src="books_images/peace_book_cover.jpg"
@@ -395,7 +405,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="My Name Is Red">
+            <div class="books-card" data-year="2026" data-title="My Name Is Red">
               <div class="books-card__inner">
                 <img
                   src="books_images/benim_adim_kirmizi.jpg"
@@ -408,7 +418,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="My Year">
+            <div class="books-card" data-year="2026" data-title="My Year">
               <div class="books-card__inner">
                 <img
                   src="books_images/my_year_book_cover.jpg"
@@ -421,7 +431,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="The Great World">
+            <div class="books-card" data-year="2026" data-title="The Great World">
               <div class="books-card__inner">
                 <img
                   src="books_images/great_world_book_cover.jpg"
@@ -434,7 +444,7 @@
                 >
               </div>
             </div>
-            <div class="books-card" data-title="The Lord of the Rings">
+            <div class="books-card" data-year="2026" data-title="The Lord of the Rings">
               <div class="books-card__inner">
                 <img
                   src="books_images/LOTR_book_cover.jpeg"
@@ -452,5 +462,6 @@
       </div>
     </main>
     <script src="reviews.js?v=3"></script>
+    <script src="years.js?v=3"></script>
   </body>
 </html>
