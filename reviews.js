@@ -4,6 +4,7 @@
   var openCard = null;
   var copyEl = null;
   var shelfCardTop = null;
+  var reviewHistoryPushed = false;
 
   cards.forEach(function (card) {
     var source = card.querySelector(".review-source");
@@ -127,9 +128,18 @@
     }, 80);
   }
 
+  function dismissReview() {
+    if (!openCard) return;
+    if (reviewHistoryPushed) {
+      history.back();
+      return;
+    }
+    closeReview();
+  }
+
   function openReview(item) {
     if (openCard === item.card) {
-      closeReview();
+      dismissReview();
       return;
     }
     if (openCard) closeReview();
@@ -155,6 +165,10 @@
     if (stage) stage.scrollTop = 0;
     window.scrollTo(0, 0);
     openCard = card;
+    if (!reviewHistoryPushed) {
+      history.pushState({ reviewOpen: true }, "", location.href);
+      reviewHistoryPushed = true;
+    }
 
     var to = card.getBoundingClientRect();
     var dx = from.left - to.left;
@@ -179,10 +193,19 @@
   });
 
   closeButton.addEventListener("click", function () {
-    closeReview();
+    dismissReview();
   });
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeReview();
+    if (event.key === "Escape") dismissReview();
+  });
+
+  window.addEventListener("popstate", function () {
+    if (!openCard) {
+      reviewHistoryPushed = false;
+      return;
+    }
+    reviewHistoryPushed = false;
+    closeReview();
   });
 })();
